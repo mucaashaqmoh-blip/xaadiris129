@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>XAADIRIS LIVE</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "inverse-surface": "#e4e1e7",
+                        "tertiary-fixed": "#e4e1ea",
+                        "on-primary-fixed-variant": "#574500",
+                        "surface-tint": "#e9c349",
+                        "primary": "#f2ca50",
+                        "on-secondary-container": "#b6b4bb",
+                        "surface": "#131317",
+                        "outline-variant": "#4d4635",
+                        "inverse-on-surface": "#303034",
+                        "error": "#ffb4ab",
+                        "on-surface-variant": "#d0c5af",
+                        "on-tertiary-container": "#45444b",
+                        "secondary-container": "#47464c",
+                        "primary-fixed-dim": "#e9c349",
+                        "primary-fixed": "#ffe088",
+                        "tertiary-container": "#b4b2ba",
+                        "on-secondary-fixed": "#1b1b20",
+                        "surface-bright": "#39393d",
+                        "outline": "#99907c",
+                        "inverse-primary": "#735c00",
+                        "on-tertiary-fixed": "#1b1b21",
+                        "on-primary-fixed": "#241a00",
+                        "error-container": "#93000a",
+                        "on-secondary-fixed-variant": "#47464c",
+                        "on-background": "#e4e1e7",
+                        "surface-container-low": "#1b1b1f",
+                        "surface-container-lowest": "#0e0e12",
+                        "background": "#131317",
+                        "on-error-container": "#ffdad6",
+                        "tertiary-fixed-dim": "#c8c5ce",
+                        "on-primary-container": "#554300",
+                        "on-tertiary-fixed-variant": "#47464d",
+                        "surface-variant": "#353439",
+                        "on-secondary": "#303035",
+                        "on-surface": "#e4e1e7",
+                        "tertiary": "#d0cdd6",
+                        "surface-container": "#1f1f23",
+                        "on-error": "#690005",
+                        "on-tertiary": "#303036",
+                        "primary-container": "#d4af37",
+                        "secondary": "#c8c5cc",
+                        "surface-container-high": "#2a292e",
+                        "secondary-fixed-dim": "#c8c5cc",
+                        "secondary-fixed": "#e4e1e8",
+                        "surface-container-highest": "#353439",
+                        "on-primary": "#3c2f00",
+                        "surface-dim": "#131317",
+                        "custom-bg": "#0b0b0f",
+                        "custom-surface": "#15151b",
+                        "custom-overlay": "#1a1a1f"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px",
+                        "card": "12px"
+                    },
+                    spacing: {
+                        "sm": "12px",
+                        "lg": "24px",
+                        "md": "16px",
+                        "base": "4px",
+                        "container-margin": "20px",
+                        "xl": "32px",
+                        "xs": "8px",
+                        "gutter": "16px"
+                    },
+                    fontFamily: {
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "title-md": ["Plus Jakarta Sans"],
+                        "display": ["Plus Jakarta Sans"],
+                        "label-caps": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "body-sm": ["Plus Jakarta Sans"]
+                    },
+                    fontSize: {
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "title-md": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "display": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        };
+    </script>
+<style>
+        body {
+            background-color: #0B0B0F; /* Enforced custom background from prompt */
+        }
+        
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #131317; 
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #1a1a1f; 
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #353439; 
+        }
+        
+        /* Gold Accent styling */
+        .border-gold-accent {
+            border-left: 4px solid #D4AF37;
+        }
+        
+        .pulse-gold {
+            animation: pulse-gold 2s infinite;
+        }
+        
+        @keyframes pulse-gold {
+            0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4); }
+            70% { box-shadow: 0 0 0 6px rgba(212, 175, 55, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+        }
+    </style>
+</head>
+<body class="text-on-background h-screen overflow-hidden flex flex-col md:flex-row">
+<!-- Mobile Top App Bar (Visible only on mobile) -->
+<header class="md:hidden flex justify-between items-center w-full px-lg py-md h-20 bg-surface-container-lowest border-b border-outline-variant flat no shadows shrink-0">
+<div class="font-display text-display text-primary flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">podium</span>
+<span>XAADIRIS LIVE</span>
+</div>
+<div class="flex gap-md">
+<button class="text-on-surface hover:text-primary-fixed transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface hover:text-primary-fixed transition-colors">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</header>
+<!-- LEFT PANEL: Input Panel (35% on Desktop, Full on Mobile if toggled, but here we assume stacked on mobile, side-by-side desktop) -->
+<aside class="w-full md:w-[35%] h-full flex flex-col border-r-4 border-primary bg-surface-container overflow-y-auto shrink-0 relative custom-scrollbar z-10 shadow-2xl">
+<!-- Header / Brand Area -->
+<div class="px-container-margin py-xl flex-col items-start hidden md:flex border-b border-outline-variant/30">
+<h1 class="font-display text-display text-primary uppercase tracking-tighter mb-xs">XAADIRIS LIVE</h1>
+<p class="font-label-caps text-label-caps text-on-surface-variant uppercase">Somali Professional Hub</p>
+</div>
+<!-- Input Form Section -->
+<div class="flex-1 px-container-margin py-xl flex flex-col gap-xl">
+<!-- Alert Banner (Hidden by default) -->
+<div class="hidden bg-error-container/20 border border-error text-error px-md py-sm rounded-lg flex items-start gap-sm" id="validation-alert">
+<span class="material-symbols-outlined text-error mt-0.5">error</span>
+<p class="font-body-sm text-body-sm">Fadlan buuxi magaca iyo fariinta.</p>
+</div>
+<!-- Full Name Input -->
+<div class="flex flex-col gap-xs">
+<label class="font-label-caps text-label-caps text-on-surface-variant uppercase" for="fullName">Full Name</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-primary transition-colors">person</span>
+<input class="w-full bg-[#1A1A1F] text-on-surface border-0 border-b-2 border-outline-variant focus:border-primary focus:ring-0 pl-12 pr-md py-md font-body-lg text-body-lg transition-colors placeholder:text-on-surface-variant/50" id="fullName" placeholder="Enter your full name" type="text"/>
+</div>
+</div>
+<!-- Cohort Selection -->
+<div class="flex flex-col gap-sm">
+<label class="font-label-caps text-label-caps text-on-surface-variant uppercase">Cohort Selection</label>
+<div class="grid grid-cols-2 gap-sm" id="cohort-grid">
+<button class="cohort-btn bg-surface border border-outline-variant text-on-surface py-sm px-md rounded-lg font-title-md text-title-md hover:bg-surface-variant transition-colors" data-value="Form 1" type="button">
+                        Form 1
+                    </button>
+<button class="cohort-btn bg-primary-container/15 border-2 border-primary text-primary py-sm px-md rounded-lg font-title-md text-title-md relative overflow-hidden" data-value="Form 2" type="button">
+<span class="absolute inset-0 bg-primary/10"></span>
+<span class="relative flex items-center justify-center gap-xs">
+<div class="w-2 h-2 rounded-full bg-primary pulse-gold"></div>
+                            Form 2
+                        </span>
+</button>
+<button class="cohort-btn bg-surface border border-outline-variant text-on-surface py-sm px-md rounded-lg font-title-md text-title-md hover:bg-surface-variant transition-colors" data-value="Form 3" type="button">
+                        Form 3
+                    </button>
+<button class="cohort-btn bg-surface border border-outline-variant text-on-surface py-sm px-md rounded-lg font-title-md text-title-md hover:bg-surface-variant transition-colors" data-value="Form 4" type="button">
+                        Form 4
+                    </button>
+</div>
+</div>
+<!-- Status Message Textarea -->
+<div class="flex flex-col gap-xs flex-1">
+<label class="font-label-caps text-label-caps text-on-surface-variant uppercase" for="statusMessage">Status Message (RTL)</label>
+<textarea class="w-full flex-1 min-h-[120px] bg-[#1A1A1F] text-on-surface border-0 border-b-2 border-outline-variant focus:border-primary focus:ring-0 p-md font-body-lg text-body-lg transition-colors placeholder:text-on-surface-variant/50 resize-none italic" dir="rtl" id="statusMessage" placeholder="Fariintaada halkan ku qor..."></textarea>
+</div>
+<!-- Submit Button -->
+<button class="w-full bg-primary-container text-on-primary-container font-headline-lg-mobile text-headline-lg-mobile py-md px-lg rounded-card hover:bg-primary-fixed transition-colors flex items-center justify-center gap-sm mt-auto shadow-lg shadow-primary-container/20 active:scale-95 duration-150" id="post-attendance-btn">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">send</span>
+                POST ATTENDANCE
+            </button>
+</div>
+</aside>
+<!-- RIGHT PANEL: Live Feed / Wall (65%) -->
+<main class="w-full md:w-[65%] h-full flex flex-col bg-[#0B0B0F] relative">
+<!-- Header for Feed -->
+<div class="px-xl py-lg border-b border-surface/50 flex justify-between items-center bg-[#0b0b0f]/80 backdrop-blur-md sticky top-0 z-10">
+<div class="flex items-center gap-md">
+<div class="w-3 h-3 rounded-full bg-primary pulse-gold"></div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Live Wall</h2>
+</div>
+<div class="bg-primary-container/15 text-primary px-sm py-1 rounded-full font-label-caps text-label-caps border border-primary/30 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">group</span>
+<span>124 Active</span>
+</div>
+</div>
+<!-- Scrollable Feed -->
+<div class="flex-1 overflow-y-auto px-lg md:px-xl py-xl flex flex-col gap-md custom-scrollbar pb-32" id="live-feed">
+<!-- Example Card 1 -->
+<article class="bg-[#15151B] rounded-card p-lg border-gold-accent hover:bg-[#1a1a1f] transition-colors relative group shadow-sm shadow-black/20">
+<div class="flex justify-between items-start mb-md">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center border border-outline-variant text-on-surface font-title-md">
+                            AM
+                        </div>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface flex items-center gap-xs">
+                                Ali Mohamed
+                                <div class="w-2 h-2 rounded-full bg-primary pulse-gold"></div>
+</h3>
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="bg-primary-container/15 text-primary text-[10px] uppercase font-bold px-1.5 py-0.5 rounded border border-primary/20">Form 2</span>
+<span class="font-label-caps text-label-caps opacity-70">• 2 mins ago</span>
+</div>
+</div>
+</div>
+<button class="text-on-surface-variant hover:text-primary opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<div class="font-body-lg text-body-lg text-on-surface italic pl-md pr-sm border-r-2 border-outline-variant/30 leading-relaxed opacity-90" dir="rtl">
+                    Waxaan diyaar u ahay casharka maanta. Aad baan u faraxsanahay inaan ka mid noqdo kooxdan.
+                </div>
+</article>
+<!-- Example Card 2 -->
+<article class="bg-[#15151B] rounded-card p-lg border-gold-accent hover:bg-[#1a1a1f] transition-colors relative group shadow-sm shadow-black/20">
+<div class="flex justify-between items-start mb-md">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center border border-outline-variant text-on-surface font-title-md">
+                            FH
+                        </div>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface flex items-center gap-xs">
+                                Fadumo Hassan
+                                <div class="w-2 h-2 rounded-full bg-primary pulse-gold"></div>
+</h3>
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="bg-surface-variant text-on-surface-variant text-[10px] uppercase font-bold px-1.5 py-0.5 rounded border border-outline-variant">Form 1</span>
+<span class="font-label-caps text-label-caps opacity-70">• 15 mins ago</span>
+</div>
+</div>
+</div>
+<button class="text-on-surface-variant hover:text-primary opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<div class="font-body-lg text-body-lg text-on-surface italic pl-md pr-sm border-r-2 border-outline-variant/30 leading-relaxed opacity-90" dir="rtl">
+                    Waan soo xaadiray. Rajeynayaa inaan wax badan barano maanta.
+                </div>
+</article>
+<!-- Example Card 3 -->
+<article class="bg-[#15151B] rounded-card p-lg border-gold-accent hover:bg-[#1a1a1f] transition-colors relative group shadow-sm shadow-black/20">
+<div class="flex justify-between items-start mb-md">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center border border-outline-variant text-on-surface font-title-md">
+                            AJ
+                        </div>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface flex items-center gap-xs">
+                                Ahmed Jama
+                                <div class="w-2 h-2 rounded-full bg-outline-variant border border-outline"></div>
+</h3>
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="bg-surface-variant text-on-surface-variant text-[10px] uppercase font-bold px-1.5 py-0.5 rounded border border-outline-variant">Form 3</span>
+<span class="font-label-caps text-label-caps opacity-70">• 1 hr ago</span>
+</div>
+</div>
+</div>
+</div>
+<div class="font-body-lg text-body-lg text-on-surface italic pl-md pr-sm border-r-2 border-outline-variant/30 leading-relaxed opacity-90" dir="rtl">
+                    Waan yara daahayaa laakiin waan soo socdaa Insha'Allah.
+                </div>
+</article>
+</div>
+</main>
+<!-- Simple JS for Interactions -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const cohortBtns = document.querySelectorAll('.cohort-btn');
+            const postBtn = document.getElementById('post-attendance-btn');
+            const nameInput = document.getElementById('fullName');
+            const msgInput = document.getElementById('statusMessage');
+            const alertBox = document.getElementById('validation-alert');
+            const feed = document.getElementById('live-feed');
+            
+            let selectedCohort = 'Form 2'; // Default active
+
+            // Cohort Selection Logic
+            cohortBtns.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const target = e.currentTarget;
+                    selectedCohort = target.getAttribute('data-value');
+                    
+                    // Reset all
+                    cohortBtns.forEach(b => {
+                        b.className = 'cohort-btn bg-surface border border-outline-variant text-on-surface py-sm px-md rounded-lg font-title-md text-title-md hover:bg-surface-variant transition-colors';
+                        b.innerHTML = b.getAttribute('data-value');
+                    });
+                    
+                    // Set active
+                    target.className = 'cohort-btn bg-primary-container/15 border-2 border-primary text-primary py-sm px-md rounded-lg font-title-md text-title-md relative overflow-hidden';
+                    target.innerHTML = `
+                        <span class="absolute inset-0 bg-primary/10"></span>
+                        <span class="relative flex items-center justify-center gap-xs">
+                            <div class="w-2 h-2 rounded-full bg-primary pulse-gold"></div>
+                            ${selectedCohort}
+                        </span>
+                    `;
+                });
+            });
+
+            // Post Logic
+            postBtn.addEventListener('click', () => {
+                const name = nameInput.value.trim();
+                const msg = msgInput.value.trim();
+                
+                // Somali Validation
+                if(!name || !msg) {
+                    alertBox.classList.remove('hidden');
+                    setTimeout(() => alertBox.classList.add('hidden'), 4000);
+                    return;
+                }
+                
+                alertBox.classList.add('hidden');
+                
+                // Create initials
+                const initials = name.split(' ').map(n => n[0]).join('').substring(0,2).toUpperCase();
+                
+                // New Card HTML
+                const newCard = `
+                    <article class="bg-[#15151B] rounded-card p-lg border-gold-accent hover:bg-[#1a1a1f] transition-colors relative group shadow-sm shadow-black/20 animate-fade-in-down" style="animation: fade-in-down 0.4s ease-out forwards;">
+                        <div class="flex justify-between items-start mb-md">
+                            <div class="flex items-center gap-sm">
+                                <div class="w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center border border-outline-variant text-on-surface font-title-md">
+                                    ${initials}
+                                </div>
+                                <div>
+                                    <h3 class="font-title-md text-title-md text-on-surface flex items-center gap-xs">
+                                        ${name}
+                                        <div class="w-2 h-2 rounded-full bg-primary pulse-gold"></div>
+                                    </h3>
+                                    <div class="flex items-center gap-xs text-on-surface-variant">
+                                        <span class="bg-primary-container/15 text-primary text-[10px] uppercase font-bold px-1.5 py-0.5 rounded border border-primary/20">${selectedCohort}</span>
+                                        <span class="font-label-caps text-label-caps opacity-70">• Just now</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div dir="rtl" class="font-body-lg text-body-lg text-on-surface italic pl-md pr-sm border-r-2 border-outline-variant/30 leading-relaxed opacity-90">
+                            ${msg}
+                        </div>
+                    </article>
+                `;
+                
+                // Prepend to feed
+                feed.insertAdjacentHTML('afterbegin', newCard);
+                
+                // Clear inputs
+                nameInput.value = '';
+                msgInput.value = '';
+                
+                // Scroll to top
+                feed.scrollTop = 0;
+            });
+        });
+    </script>
+<style>
+        @keyframes fade-in-down {
+            0% { opacity: 0; transform: translateY(-20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</body></html>
